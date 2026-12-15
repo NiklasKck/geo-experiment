@@ -23,7 +23,7 @@ This project empirically tests whether content-based Generative Engine Optimizat
 2. Manipulation  →   Apply 21 GEO methods to each target document (GPT-4o-mini)
 3. Retrieval     →   Submit edited documents to Agent Search, record retrieval ranks
 4. Generation    →   Generate LLM responses with inline citations (GPT-4o-mini)
-5. Evaluation    →   Test H1 (retrieval rank) and H2 (citation visibility) via Wilcoxon signed-rank test + Sign Test
+5. Evaluation    →   Test H1 (retrieval rank) and H2 (citation visibility) via Wilcoxon signed-rank test + Sign Test + logistic regression (GEE)
 ```
 
 ---
@@ -86,7 +86,7 @@ geo-experiment/
 │       ├── __init__.py
 │       ├── citation_boosting.py                           # Citation-based GEO methods
 │       └── optimization_methods.py                        # Remaining GEO method implementations
-├── config.json                                            
+├── config.json                                            # Not tracked — create locally (see Setup)
 └── requirements.txt
 ```
 
@@ -102,9 +102,9 @@ geo-experiment/
 | `3_transform_to_jsonl.ipynb` | Transforms GEO-edited documents to Agent Search JSONL format |
 | `4_retrieval_stage_geo.ipynb` | Fault-tolerant retrieval pipeline against Agent Search |
 | `4_generation_parallel_A–D_v4.ipynb` | Generates LLM responses with inline citations in parallel |
-| `5_retrieval_analysis.ipynb` | H1 analysis: effect of GEO edits on retrieval rank |
-| `5_evaluation_main_v4.ipynb` | H2 main analysis: citation visibility (N = 402) |
-| `5_evaluation_sensitivity_v2.ipynb` | H2 sensitivity analysis without completeness filter (N = 500) |
+| `5_retrieval_analysis.ipynb` | H1 analysis: effect of GEO edits on retrieval rank (incl. logistic regression on Top-5 retrieval) |
+| `5_evaluation_main_v4.ipynb` | H2 main analysis: citation visibility (N = 402; incl. logistic regression on citation, with and without retrieval-rank control) |
+| `5_evaluation_sensitivity_v2.ipynb` | H2 sensitivity analysis without completeness filter (N = 500; incl. logistic regression) |
 
 ---
 
@@ -152,6 +152,8 @@ The thesis uses descriptive names; notebooks and code use shorthand identifiers:
 ## Setup
 
 ### 1. Install dependencies
+
+Requires Python 3.10.
 
 ```bash
 pip install -r requirements.txt
